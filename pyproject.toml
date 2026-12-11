@@ -4,6 +4,8 @@ version = "0.1.0"
 description = "Guardrails, human-in-the-loop approval, and evals for LLM agents."
 requires-python = ">=3.11"
 dependencies = [
+    "google-adk[db]>=2.16",
+    "litellm>=1.84",
     "pydantic>=2.7",
 ]
 
@@ -23,6 +25,7 @@ packages = ["harness", "agents"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+log_level = "ERROR"  # ADK logs a token-usage warning for every fake-model call
 
 [tool.coverage.run]
 source = ["harness", "agents"]

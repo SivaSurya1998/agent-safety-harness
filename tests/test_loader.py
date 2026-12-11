@@ -48,6 +48,7 @@ def test_rebuild_is_idempotent(tmp_path: Path) -> None:
 
 
 def test_optional_files_may_be_missing(tmp_path: Path, caplog: pytest.LogCaptureFixture) -> None:
+    caplog.set_level("WARNING")
     csv_dir = write_olist_csvs(tmp_path / "csv")
     (csv_dir / "olist_sellers_dataset.csv").unlink()
     counts = loader.build_database(csv_dir, tmp_path / "olist.db")

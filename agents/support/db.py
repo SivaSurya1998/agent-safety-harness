@@ -12,6 +12,7 @@ import sqlite3
 from pathlib import Path
 
 DEFAULT_DB_PATH = Path(os.environ.get("SUPPORT_DB_PATH", "data/olist.db"))
+DEFAULT_APPROVALS_PATH = Path(os.environ.get("SUPPORT_APPROVALS_DB", "data/approvals.db"))
 
 OLIST_SCHEMA = """
 CREATE TABLE customers (

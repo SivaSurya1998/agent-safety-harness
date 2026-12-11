@@ -133,3 +133,13 @@ def conn(olist_db_path: Path) -> sqlite3.Connection:
     yield c
     c.rollback()
     c.close()
+
+
+@pytest.fixture
+def fresh_db(olist_db_path: Path, tmp_path: Path) -> Path:
+    """A private copy of the fixture database for tests that commit writes."""
+    import shutil
+
+    path = tmp_path / "olist.db"
+    shutil.copyfile(olist_db_path, path)
+    return path
