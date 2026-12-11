@@ -1,0 +1,29 @@
+[project]
+name = "agent-safety-harness"
+version = "0.1.0"
+description = "Guardrails, human-in-the-loop approval, and evals for LLM agents."
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["harness", "agents"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["harness", "agents"]
+branch = true
